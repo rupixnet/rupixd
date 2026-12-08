@@ -6,7 +6,7 @@ Formato: [versión] - fecha - descripción técnica
 
 ---
 
-## [v0.7.1] — FECHA-AL-PUBLICAR (UTC) — El muro de nodos, el instalador que recuerda tu nombre
+## [v0.7.1] — 8-dic-2026 (UTC) — El muro de nodos, el instalador que recuerda tu nombre
 
 - **La IP del seed 1 como respaldo del DNS** en `TestnetParams.DNSSeeds` (23-nov): si `rupix.network` cayera, un nodo nuevo igual encuentra la red. El texto de la skill `rupix-reglas` queda en `tools/rupix-reglas.SKILL.md` para que cualquiera la copie.
 - **«Cómo cambia Rupix»** (23-nov): `MAINNET.md` §3b, la regla para cambiar las reglas: un cambio de consenso solo entra por propuesta pública con el problema que resuelve + test + dos meses de aviso + confirmación de ≥ 2 nodos ajenos + versión reproducible; ninguna persona es excepción, con llaves o sin ellas.
