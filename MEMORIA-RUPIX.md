@@ -21,6 +21,9 @@ Esto no es una lección de un día; es la forma de trabajar, y se relee antes de
 
 6. **Sin comparaciones con Bitcoin.** (ER, 15-nov-2026) Rupix no se mide contra Bitcoin en ningún texto; si se nombra, con respeto y como agradecimiento. Compararse con otras redes (Kaspa, de donde venimos, sobre todo) sí vale cuando aporta.
 
+7. **Rupix no es remesas ni pagos comerciales.** (ER, 12-dic-2026) Rupix es dinero de trabajo verificable con una escalera de escasez (Gold → Kings). La idea de remesas México–EE. UU. era de los primeros chats (marzo) y quedó atrás con el proyecto; cualquier texto que la mencione como objetivo está viejo y se corrige.
+8. **Nacer post-cuántico es la ventaja número 1.** (ER, 12-dic-2026) Rupix entra a mainnet con direcciones post-cuánticas opcionales y la regla de migración publicada (`CUANTICO.md`). No se anuncia «resistente a la cuántica»; se anuncia «la puerta abierta y la regla escrita».
+
 Compromiso de ER (1-nov-2026): **al publicar v0.7.0 se paga el seed 2 en EE. UU.** y él mismo busca gente que mantenga Rupix encendido.
 
 ## Índice
