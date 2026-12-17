@@ -491,6 +491,12 @@ func LoadConfig() (*Config, error) {
 		return nil, err
 	}
 
+	// Rupix (17-dic-2026): el ejemplo de la guia ("TuNombre"/"YourName") no es un nombre.
+	if limpios, quitados := QuitarNombresDeEjemplo(cfg.UserAgentComments); len(quitados) > 0 {
+		cfg.UserAgentComments = limpios
+		fmt.Fprintf(os.Stderr, "AVISO: --uacomment=%s es el ejemplo de la guia, no un nombre; el nodo sale sin nombre. Pon el tuyo: --uacomment=ElQueQuieras / WARNING: that is the guide's example, not a name; the node starts unnamed.\n", strings.Join(quitados, ","))
+	}
+
 	// Rupix (15-nov-2026): --mensaje se valida y viaja como comentario "~texto" del saludo.
 	if cfg.Mensaje != "" {
 		limpio, err := ValidarMensaje(cfg.Mensaje)

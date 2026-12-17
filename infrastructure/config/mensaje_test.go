@@ -39,4 +39,9 @@ func TestValidarMensaje(t *testing.T) {
 	if ComentarioMensaje("hola") != "~hola" {
 		t.Errorf("ComentarioMensaje")
 	}
+	// El ejemplo de la guia no es un nombre (nodo #5, 30-nov-2026); los mensajes no se tocan.
+	limpios, quitados := QuitarNombresDeEjemplo([]string{"TuNombre", "~hola mundo", "Coroking", "yourname"})
+	if len(limpios) != 2 || limpios[0] != "~hola mundo" || limpios[1] != "Coroking" || len(quitados) != 2 {
+		t.Errorf("QuitarNombresDeEjemplo: %v / %v", limpios, quitados)
+	}
 }

@@ -6,6 +6,11 @@ Formato: [versión] - fecha - descripción técnica
 
 ---
 
+## [Sin publicar] — hacia v0.8.0 (testnet #5, post-cuántico, Día 0)
+
+- **Post-cuántico, paso 1** (17-dic): paquete `domain/consensus/utils/pq` con SLH-DSA-SHA2-128s (NIST FIPS 205) vía CIRCL: `DeriveKey` determinista desde semilla de 48 bytes, `GenerateKey`, `Sign`, `Verify` (nunca panic ante entradas mal formadas); los tamaños exactos (clave 32 B, firma 7,856 B) se comprueban al arrancar. `TestSLHDSA`. Decisión en `CUANTICO.md` (ER, 12-dic). Siguientes pasos: versiones de script 16–20, direcciones `rupixq:`, wallet, especificación.
+- **El ejemplo de la guía no es un nombre** (17-dic): `--uacomment=TuNombre` / `YourName` se descarta con aviso y el nodo sale sin nombre (el nodo #5 arrancó así el 30-nov y el mapa lo renombró). `QuitarNombresDeEjemplo` + test.
+
 ## [v0.7.1] — 8-dic-2026 (UTC) — El muro de nodos, el instalador que recuerda tu nombre
 
 - **La IP del seed 1 como respaldo del DNS** en `TestnetParams.DNSSeeds` (23-nov): si `rupix.network` cayera, un nodo nuevo igual encuentra la red. El texto de la skill `rupix-reglas` queda en `tools/rupix-reglas.SKILL.md` para que cualquiera la copie.
