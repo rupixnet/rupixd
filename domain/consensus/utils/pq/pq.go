@@ -26,8 +26,10 @@ const (
 	PublicKeySize = 32
 	// SignatureSize es el tamano exacto de una firma (bytes).
 	SignatureSize = 7856
-	// SeedSize es el tamano de la semilla de la que se deriva un par de llaves.
-	SeedSize = 48
+	// SeedSize es el tamano de la semilla de la que se deriva un par de llaves. CIRCL v1.6.5
+	// usa 64 bytes para SLH-DSA-128s (el primer borrador decia 48 y la guardia de arranque lo
+	// detuvo en el seed el 20-dic-2026: para eso esta).
+	SeedSize = 64
 )
 
 var esquema sign.Scheme
