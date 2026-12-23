@@ -12,7 +12,7 @@ import (
 // 6 horas. Con menos de MargenAvisoCheckpoints avisa; caducada, lo dice sin rodeos: los
 // nodos que sincronicen desde cero no tienen esa proteccion hasta la version siguiente.
 const (
-	avisoCheckpointsPrimero = 2 * time.Minute
+	avisoCheckpointsPrimero = 15 * time.Second // Rupix 23-dic-2026: antes 2 min; que se vea en el arranque
 	avisoCheckpointsCada    = 6 * time.Hour
 )
 

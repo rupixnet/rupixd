@@ -36,4 +36,9 @@ var testnetCheckpoints = []Checkpoint{
 	// Confirmacion: segundo nodo de ER (laptop Windows, desde cero, 14-nov) tiene el hash en su cadena de
 	// puntos de poda; confirmacion de un tercero pendiente. Tabla en CHECKPOINTS.md.
 	{BlueScore: 3628800, Hash: mustHash("86e75db9138eb60bf61cb1c6a265270f2b5f95b0cac33cea95bf3fa3858a3738")},
+	// #5 — 23-dic-2026 (UTC), testnet #4, v0.7.2. Punto de poda del seed (virtual DAA 7,609,884):
+	// blue 7,344,000, DAA 7,345,747 (bloque del 20-dic-2026 05:02 UTC). Publicado DESPUES de que
+	// caducara la lista anterior (DAA 5,600,000, ~29-nov): segundo hueco, contado en CHECKPOINTS.md.
+	// Confirmacion: solo el seed al publicar; externa pendiente (tabla en CHECKPOINTS.md).
+	{BlueScore: 7344000, Hash: mustHash("710dcd07005b62a06ce326c9972bb95e3e61c66768c26ba81ed49c7d3298023c")},
 }

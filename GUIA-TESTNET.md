@@ -26,7 +26,7 @@ Si estás en Linux o Mac, todo lo de abajo (descargar, verificar el sha256, inst
 curl -sSL https://rupix.network/instalar.sh | sh
 ```
 
-Es texto plano: léelo antes de correrlo (`curl -sSL https://rupix.network/instalar.sh | less`). Su sha256 para esta versión: `b04b0fee619acf72a1f77d0526e575195b2e576f9d05452e75d93e29fd3d778e`. Verifica los binarios contra la lista que publica cada release y **si uno no coincide, no instala nada**. En Linux con systemd deja el nodo como servicio (arranca solo al reiniciar); en Mac te da el comando para arrancarlo. Antes de tocar nada muestra el plan y espera tu "si"; si la máquina ya tiene un nodo, **se niega** (para actualizar solo los binarios: `--actualizar`). Opciones: `--nombre=TuNombre`, `--version=v0.7.1`, `--sin-servicio`, `--si`. En Windows, sigue con el paso 1.
+Es texto plano: léelo antes de correrlo (`curl -sSL https://rupix.network/instalar.sh | less`). Su sha256 para esta versión: `5dbe3052736c95567ef7617d65ad57736144214ba965dfaea0c7ad3e641e4a21`. Verifica los binarios contra la lista que publica cada release y **si uno no coincide, no instala nada**. En Linux con systemd deja el nodo como servicio (arranca solo al reiniciar); en Mac te da el comando para arrancarlo. Antes de tocar nada muestra el plan y espera tu "si"; si la máquina ya tiene un nodo, **se niega** (para actualizar solo los binarios: `--actualizar`). Opciones: `--nombre=TuNombre`, `--version=v0.7.2`, `--sin-servicio`, `--si`. En Windows, sigue con el paso 1.
 
 ## Paso 1 — Descarga Rupix
 
@@ -34,9 +34,9 @@ Ve a las descargas oficiales:
 **https://github.com/rupixnet/rupixd/releases/latest**
 
 Descarga el archivo de tu sistema:
-- **Windows:** `rupix-v0.7.1-win64.zip`
-- **Mac:** `rupix-v0.7.1-osx.zip`
-- **Linux:** `rupix-v0.7.1-linux.zip`
+- **Windows:** `rupix-v0.7.2-win64.zip`
+- **Mac:** `rupix-v0.7.2-osx.zip`
+- **Linux:** `rupix-v0.7.2-linux.zip`
 
 > **Tu luz en el mapa.** El explorador tiene un [mapa de nodos](https://explorer.rupix.network/mapa.html). Si quieres que tu nodo aparezca con nombre, arráncalo con `--uacomment=TuNombre` (viaja en el saludo de la red, nada más). El mapa muestra país y ciudad aproximados; nunca tu IP.
 

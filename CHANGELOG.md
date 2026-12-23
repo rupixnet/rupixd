@@ -6,6 +6,14 @@ Formato: [versión] - fecha - descripción técnica
 
 ---
 
+## [v0.7.2] — 23-dic-2026 (UTC) — Checkpoint #5, tras el segundo hueco
+
+**Sin cambio de consenso.** Actualiza: cierra 24 días de hueco de checkpoints para nodos nuevos.
+
+- **Checkpoint #5**: blue score 7,344,000 (DAA 7,345,747), `710dcd07…`, punto de poda del seed al DAA 7,609,884. La lista caduca ahora en el DAA **11,000,000**; la testnet #5 (enero) la reemplaza. Confirmación: solo el seed al publicar; externa pendiente (tabla en CHECKPOINTS.md).
+- **El segundo hueco, contado tal cual** (CHECKPOINTS.md): la lista anterior caducó ~29-nov y el #5 salió el 23-dic. El aviso funcionó (log del nodo cada 6 h, vigilancia diaria); faltó actuar. El aviso del nodo se ve ahora en los primeros 15 s de cada arranque.
+- Incluye el paso 1 del post-cuántico (paquete `pq`, inactivo en consenso) y la guardia del nombre de ejemplo, ya en `main`.
+
 ## [Sin publicar] — hacia v0.8.0 (testnet #5, post-cuántico, Día 0)
 
 - **Post-cuántico, paso 1** (17-dic): paquete `domain/consensus/utils/pq` con SLH-DSA-SHA2-128s (NIST FIPS 205) vía CIRCL: `DeriveKey` determinista desde semilla de 64 bytes, `GenerateKey`, `Sign`, `Verify` (nunca panic ante entradas mal formadas); los tamaños exactos (clave 32 B, firma 7,856 B) se comprueban al arrancar. `TestSLHDSA`. Decisión en `CUANTICO.md` (ER, 12-dic). Siguientes pasos: versiones de script 16–20, direcciones `rupixq:`, wallet, especificación.

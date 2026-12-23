@@ -26,7 +26,7 @@ On Linux or Mac, everything below (download, sha256 check, install, name your no
 curl -sSL https://rupix.network/instalar.sh | sh
 ```
 
-It is plain text: read it before running it (`curl -sSL https://rupix.network/instalar.sh | less`). Its sha256 for this version: `b04b0fee619acf72a1f77d0526e575195b2e576f9d05452e75d93e29fd3d778e`. It checks the binaries against the list every release publishes and **if one does not match, it installs nothing**. On Linux with systemd it leaves the node as a service (starts on reboot); on Mac it prints the command to start it. Before touching anything it shows the plan and waits for your "si"; if the machine already has a node it **refuses** (to update only the binaries: `--actualizar`). Options: `--nombre=YourName`, `--version=v0.7.1`, `--sin-servicio`, `--si`. On Windows, continue with step 1.
+It is plain text: read it before running it (`curl -sSL https://rupix.network/instalar.sh | less`). Its sha256 for this version: `5dbe3052736c95567ef7617d65ad57736144214ba965dfaea0c7ad3e641e4a21`. It checks the binaries against the list every release publishes and **if one does not match, it installs nothing**. On Linux with systemd it leaves the node as a service (starts on reboot); on Mac it prints the command to start it. Before touching anything it shows the plan and waits for your "si"; if the machine already has a node it **refuses** (to update only the binaries: `--actualizar`). Options: `--nombre=YourName`, `--version=v0.7.2`, `--sin-servicio`, `--si`. On Windows, continue with step 1.
 
 ## Step 1 — Download Rupix
 
@@ -34,9 +34,9 @@ Go to the official downloads (always the latest version):
 **https://github.com/rupixnet/rupixd/releases/latest**
 
 Download the file for your system:
-- **Windows:** `rupix-v0.7.1-win64.zip`
-- **Mac:** `rupix-v0.7.1-osx.zip`
-- **Linux:** `rupix-v0.7.1-linux.zip`
+- **Windows:** `rupix-v0.7.2-win64.zip`
+- **Mac:** `rupix-v0.7.2-osx.zip`
+- **Linux:** `rupix-v0.7.2-linux.zip`
 
 > **Your light on the map.** The explorer has a [node map](https://explorer.rupix.network/mapa.html). If you want your node to show up with a name, start it with `--uacomment=YourName` (it travels in the network handshake, nothing else). The map shows approximate country and city; never your IP.
 
