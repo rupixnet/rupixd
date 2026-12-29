@@ -113,14 +113,14 @@ Siempre en un worktree (`/root/rupixd-rel`) si en `/root/rupixd` corre el fuzz. 
 1. Candidata: `version/version.go`, `CHANGELOG.md` (`[vX.Y.Z]`), README ES/EN (estado), guías con los zips nuevos, `releases/vX.Y.Z.md` (notas ES/EN). Suite: `go test -count=1 -p 1 ./... > log` con exit 0 (66 `ok` hoy). **La suite y el paso 2 van en la misma cadena `&&`**: si la suite falla, el push y el tag no se ejecutan (22-oct: v0.6.8 se publicó con la suite sin correr porque iban en bloques separados).
 2. La rama se llama `rel-vX.Y.Z` (nunca igual que el tag: el push se vuelve ambiguo). `git push origin rel-vX.Y.Z:main`, luego `git tag -a vX.Y.Z -m "Rupix vX.Y.Z" && git push origin refs/tags/vX.Y.Z`.
 3. `gh release create vX.Y.Z --title "Rupix vX.Y.Z" --notes-file releases/vX.Y.Z.md --verify-tag`. El CI (deploy.yaml) sube los tres zips y los `SHA256SUMS-<os>.txt` en ~10 min.
-4. `sh tools/verificar-binarios.sh vX.Y.Z | tail -6`: 4/4 IGUAL (sección siguiente). **Si DIFIERE, no se despliega nada**: se marca la release como «no usar» y se publica la siguiente (22-oct: v0.6.7 → v0.6.8, `CGO_ENABLED=0`).
+4. `sh tools/verificar-binarios.sh vX.Y.Z | tail -6`: 4/4 IGUAL (sección siguiente). **Si DIFIERE, no se despliega nada**: se marca la release como «no usar» y se publica la siguiente (22-oct: v0.6.7 → v0.6.8, `CGO_ENABLED=0`; 23-dic: v0.7.2 → v0.7.3, zig hermético).
 5. Seed: parar servicios, copiar binarios actuales a `/root/bin-anterior/vPREV/`, descomprimir con `unzip -q -o rupix-vX.Y.Z-linux.zip -d bin` (el CI empaqueta con `zip -j`: los binarios van en la raíz del zip, sin carpeta), `(cd bin && sha256sum -c ../SHA256SUMS-linux.txt)`, copiar a `/usr/local/bin/`, arrancar. El explorador también va con `stop`/copia/`start`. Después, `grep -rn "vANTERIOR" --include=*.md . ../rupix-website` para no dejar ninguna guía atrás (lección del 14-oct: `guide.html` se quedó en v0.6.3 dos releases).
 6. `rupixwallet --testnet verificar`: 0 fallos, binario igual a la release. Web: hito + zips **en `guia.html` y `guide.html`** (los dos). LOGROS, CONTEXTO.
 7. Instalador: `ULTIMA_CONOCIDA` en `tools/instalar-nodo.sh` a la version nueva; copiarlo a la web como `instalar.sh`; su sha256 en GUIA-TESTNET.md, TESTNET-GUIDE.md, guia.html y guide.html.
 
 ## Verificar una release (30-sep-2026)
 
-Después de publicar una release, en el seed: `sh /root/rupixd/tools/verificar-binarios.sh vX.Y.Z`. Debe decir `OK` con cuatro `IGUAL`. Si difiere, no se anuncia la release hasta entender por qué (versión de Go distinta a la del CI, flags cambiados, o algo peor). El CI compila con Go 1.26.6 y CGO activo con enlace estático; el seed debe tener la misma versión de Go.
+Después de publicar una release, en el seed: `sh /root/rupixd/tools/verificar-binarios.sh vX.Y.Z`. Debe decir `OK` con cuatro `IGUAL`. Si difiere, no se anuncia la release hasta entender por qué (versión de Go distinta a la del CI, flags cambiados, o algo peor). El CI compila con Go 1.26.6 y, desde v0.7.3, con **zig 0.13.0 como compilador de C** (`tools/zig-hermetico.sh`, sha256 fijo) hacia musl estático; el verificador baja y usa el mismo zig, así que solo hace falta la misma versión de Go. Antes dependía del gcc/glibc del sistema y la v0.7.2 dio 4/4 DIFIERE porque el seed se actualizó solo (MEMORIA 9).
 
 ## Levantar un seed desde cero / Setting up a seed from scratch (7-oct-2026)
 

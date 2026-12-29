@@ -10,10 +10,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Rupix (22-oct-2026): sistemas FIJOS, no 'latest'. go-secp256k1 y go-muhash son codigo C, asi que
-        # el gcc/glibc del runner entra al binario; la reproducibilidad se declara contra un sistema
-        # concreto (Linux: Ubuntu 24.04 + Go 1.26.6 + su gcc 13.3) y tools/verificar-binarios.sh lo exige.
+        # Rupix (22-oct-2026): sistemas FIJOS, no 'latest'. go-secp256k1 y go-muhash son codigo C.
         # v0.6.7 (ubuntu-latest paso a GCC 15.2): 4/4 DIFIERE. v0.6.8 (CGO_ENABLED=0): no compilo.
+        # v0.7.2 (29-dic-2026): 4/4 DIFIERE con el MISMO runner, porque el seed se actualizo solo
+        # (libc6/gcc/binutils). Desde v0.7.3 Linux se compila con zig 0.13.0 (tools/zig-hermetico.sh,
+        # sha256 fijo) hacia musl estatico: el compilador de C ya no es el del sistema de nadie.
         os: [ubuntu-24.04, windows-2022, macos-14]
     name: Building, ${{ matrix.os }}
     steps:
@@ -26,9 +27,11 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: "1.26.6"
-      - name: Build on Linux
+      - name: Build on Linux (zig hermetico, musl estatico)
         if: runner.os == 'Linux'
         run: |
+          ZIG=$(sh tools/zig-hermetico.sh)
+          export CC="$ZIG cc -target x86_64-linux-musl" CGO_ENABLED=1 GOOS=linux GOARCH=amd64
           go build -v -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags=-static" -tags netgo,osusergo -o ./bin/ .
           go build -v -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags=-static" -tags netgo,osusergo -o ./bin/ ./cmd/rupixctl ./cmd/rupixwallet ./cmd/rupixminer
           archive="rupix-${{ github.event.release.tag_name }}-linux.zip"

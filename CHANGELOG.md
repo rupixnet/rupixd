@@ -6,9 +6,16 @@ Formato: [versión] - fecha - descripción técnica
 
 ---
 
-## [v0.7.2] — 23-dic-2026 (UTC) — Checkpoint #5, tras el segundo hueco
+## [v0.7.3] — FECHA-AL-PUBLICAR (UTC) — Compilación hermética (zig), y el checkpoint #5 por fin instalable
 
-**Sin cambio de consenso.** Actualiza: cierra 24 días de hueco de checkpoints para nodos nuevos.
+**Sin cambio de consenso.** Actualiza: cierra el hueco de checkpoints abierto desde el 29-nov y es la primera versión cuyo binario de Linux no depende del sistema de nadie.
+
+- **Compilación hermética para Linux**: el compilador de C deja de ser el gcc/glibc del sistema y pasa a ser **zig 0.13.0** (`tools/zig-hermetico.sh`, tarball verificado por sha256 fijo) apuntando a musl estático. El mismo código da los mismos bytes en GitHub, en el seed y en cualquier máquina, hoy y dentro de un año. `tools/verificar-binarios.sh` usa el mismo zig; ya no exige gcc 13.x. Probado en el seed el 29-dic: dos compilaciones seguidas, hashes idénticos, binario estático que arranca y habla con el nodo.
+- Trae todo lo de v0.7.2 (checkpoint #5, aviso de caducidad en arranque, paso 1 post-cuántico, guardia del nombre de ejemplo).
+
+## [v0.7.2] — 23-dic-2026 (UTC) — «NO USAR»: Checkpoint #5, tras el segundo hueco
+
+**Sin cambio de consenso.** Etiqueta marcada «no usar»: sus binarios dieron **4/4 DIFIERE** en la verificación de reproducibilidad. Causa (MEMORIA 9): el seed se había actualizado solo (libc6 10-dic, gcc-13 13-dic, binutils 16-dic) después de compilar la 0.7.1; el runner no cambió. «Ubuntu 24.04 + gcc 13.x» no era un sistema fijo. La cadena de release se detuvo antes de tocar el seed. Lo que esta entrada describe salió instalable en v0.7.3.
 
 - **Checkpoint #5**: blue score 7,344,000 (DAA 7,345,747), `710dcd07…`, punto de poda del seed al DAA 7,609,884. La lista caduca ahora en el DAA **11,000,000**; la testnet #5 (enero) la reemplaza. Confirmación: solo el seed al publicar; externa pendiente (tabla en CHECKPOINTS.md).
 - **El segundo hueco, contado tal cual** (CHECKPOINTS.md): la lista anterior caducó ~29-nov y el #5 salió el 23-dic. El aviso funcionó (log del nodo cada 6 h, vigilancia diaria); faltó actuar. El aviso del nodo se ve ahora en los primeros 15 s de cada arranque.
