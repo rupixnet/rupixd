@@ -14,7 +14,7 @@ ZIG_VERSION="0.13.0"
 ZIG_TAR="zig-linux-x86_64-${ZIG_VERSION}.tar.xz"
 ZIG_URL="https://ziglang.org/download/${ZIG_VERSION}/${ZIG_TAR}"
 # sha256 oficial del tarball (fijado el 29-dic-2026 desde la descarga verificada en el seed).
-ZIG_SHA256="ZIG_SHA256_PENDIENTE"
+ZIG_SHA256="d45312e61ebcc48032b77bc4cf7fd6915c11fa16e4aad116b66c9468211230ea"
 DIR="${RUPIX_ZIG_DIR:-$HOME/.cache/rupix-zig}"
 BIN="$DIR/zig-linux-x86_64-${ZIG_VERSION}/zig"
 if [ ! -x "$BIN" ]; then
