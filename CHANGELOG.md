@@ -6,7 +6,7 @@ Formato: [versión] - fecha - descripción técnica
 
 ---
 
-## [v0.7.3] — FECHA-AL-PUBLICAR (UTC) — Compilación hermética (zig), y el checkpoint #5 por fin instalable
+## [v0.7.3] — 29-dic-2026 (UTC) — Compilación hermética (zig), y el checkpoint #5 por fin instalable
 
 **Sin cambio de consenso.** Actualiza: cierra el hueco de checkpoints abierto desde el 29-nov y es la primera versión cuyo binario de Linux no depende del sistema de nadie.
 
