@@ -6,9 +6,17 @@ Formato: [versión] - fecha - descripción técnica
 
 ---
 
-## [v0.7.4] — 30-dic-2026 (UTC) — Binarios sin rutas de nadie: el checkpoint #5 por fin instalable
+## [v0.7.5] — 30-dic-2026 (UTC) — El número correcto, y el CI que no publica un binario que miente su versión
 
-**Sin cambio de consenso.** Actualiza: cierra el hueco de checkpoints abierto desde el 29-nov. Es la primera versión cuyo binario de Linux ni depende del sistema de nadie ni lleva dentro la ruta de nadie.
+**Sin cambio de consenso.** Mismo código que v0.7.4 salvo el número de versión y dos candados.
+
+- **Qué pasó con v0.7.4**: sus binarios son reproducibles (4/4 IGUAL, el primer Linux hermético de Rupix) y el seed los corre, pero el código decía `0.7.3`: al preparar la versión se cambió todo menos `version/version.go`. El nodo se anunciaba como 0.7.3 y `rupixwallet verificar` daba FALLO al comparar contra la release 0.7.3. No es un problema de seguridad; es un número equivocado, y una etiqueta publicada no se reescribe.
+- **Candado 1 (CI)**: antes de subir los zips, el CI ejecuta `rupixd --version` y exige que diga la versión de la etiqueta; si no, no publica nada (en Linux, Windows y Mac).
+- **Candado 2 (verificador)**: `tools/verificar-binarios.sh` compara también el número de versión del binario publicado con la etiqueta (quinta línea `IGUAL`/`DIFIERE`).
+
+## [v0.7.4] — 30-dic-2026 (UTC) — Binarios sin rutas de nadie (el binario dice 0.7.3: usa v0.7.5)
+
+**Sin cambio de consenso.** Binarios reproducibles (4/4 IGUAL) y correctos, pero reportan `0.7.3` (ver v0.7.5). Es la primera versión cuyo binario de Linux ni depende del sistema de nadie ni lleva dentro la ruta de nadie.
 
 - **Lo que faltaba tras el zig**: la v0.7.3 volvió a dar 4/4 DIFIERE. Diagnóstico con `cmp` y `strings`: el código era idéntico; lo distinto eran 1.6 MB de **información de depuración** en la que zig graba las rutas de los fuentes de su propia libc (`.cache/rupix-zig/…/musl/src/env/getenv.c`…), que cambian según dónde esté instalado zig (`/home/runner` en el CI, `/root` en el seed). `-s -w` de Go solo quita lo de Go. Desde esta versión el enlazador quita también lo de C (`-extldflags '-static -Wl,-s'`), en el CI y en `tools/verificar-binarios.sh`. Prueba antes de publicar (seed, 29-dic): dos compilaciones con zig en **dos rutas y dos cachés distintas**, mismo hash en `rupixd` y `rupixctl`; binario `statically linked, stripped`; 0 rutas de musl dentro.
 - Trae todo lo de v0.7.2 y v0.7.3 (checkpoint #5, aviso de caducidad en arranque, zig hermético, paso 1 post-cuántico, guardia del nombre de ejemplo).

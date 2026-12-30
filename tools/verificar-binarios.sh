@@ -35,6 +35,9 @@ go build -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags '-stati
 go build -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags '-static -Wl,-s'" -tags netgo,osusergo -o ../local/ ./cmd/rupixctl ./cmd/rupixwallet ./cmd/rupixminer
 cd ..
 ok=1
+# v0.7.4 (29-dic): los bytes eran los del codigo, pero el codigo decia 0.7.3. El numero tambien se verifica.
+VB="$(./ci/rupixd --version 2>/dev/null | tr -d '\r')"
+case "$VB" in *"version ${V#v}"*) echo "IGUAL    version  $VB" ;; *) echo "DIFIERE  version  binario='$VB' etiqueta=$V"; ok=0 ;; esac
 for f in rupixd rupixctl rupixwallet rupixminer; do
   a=$(sha256sum "ci/$f" | cut -d' ' -f1); b=$(sha256sum "local/$f" | cut -d' ' -f1)
   if [ "$a" = "$b" ]; then echo "IGUAL    $f  $a"; else echo "DIFIERE  $f  ci=$a  local=$b"; ok=0; fi

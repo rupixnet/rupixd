@@ -66,6 +66,13 @@ jobs:
           (cd bin && shasum -a 256 *) > SHA256SUMS-osx.txt
           echo "archive=${archive}" >> $GITHUB_ENV
           echo "sums=SHA256SUMS-osx.txt" >> $GITHUB_ENV
+      - name: El binario debe decir la version de la etiqueta (v0.7.4 salio diciendo 0.7.3)
+        shell: bash
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          BIN=./bin/rupixd; [ -f ./bin/rupixd.exe ] && BIN=./bin/rupixd.exe
+          V="$($BIN --version | tr -d '\r')"
+          case "$V" in *"version ${TAG#v}"*) echo "OK: $V = $TAG" ;; *) echo "ALTO: el binario dice '$V' y la etiqueta es $TAG. No se publica."; exit 1 ;; esac
       - name: Upload release asset
         uses: softprops/action-gh-release@v2
         with:
