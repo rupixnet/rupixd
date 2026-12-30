@@ -19,6 +19,9 @@ echo "== Go: $GO_LOCAL (misma version que el CI)"
 # musl estatico. Asi el resultado no depende del gcc/glibc de esta maquina ni de la del CI: "Ubuntu
 # 24.04 + gcc 13.x" dejo de ser el sistema declarado cuando la v0.7.2 dio 4/4 DIFIERE porque el seed
 # se actualizo solo. Si zig no esta, el script lo baja a ~/.cache/rupix-zig y lo verifica.
+# v0.7.3 (29-dic): DIFIERE otra vez: zig graba las rutas de su libc (musl) como informacion de
+# depuracion y dependen de donde este instalado. Desde v0.7.4 el enlazador la quita (-Wl,-s); el
+# resultado ya no depende de la ruta de zig (probado: dos rutas y dos caches, mismo hash).
 ZIG=$(sh "$AQUI/zig-hermetico.sh") || { echo "ALTO: no se pudo preparar zig 0.13.0 (ver mensaje arriba)."; exit 2; }
 echo "== C: zig $($ZIG version) -> x86_64-linux-musl (hermetico; mismo tarball que el CI)"
 export CC="$ZIG cc -target x86_64-linux-musl" CGO_ENABLED=1 GOOS=linux GOARCH=amd64
@@ -28,8 +31,8 @@ sed "s/rupix-$V-linux.zip/linux.zip/" linux.zip.sha256 | sha256sum -c
 python3 -m zipfile -e linux.zip ci
 git clone -q --depth 1 --branch "$V" https://github.com/rupixnet/rupixd src
 cd src
-go build -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags=-static" -tags netgo,osusergo -o ../local/ .
-go build -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags=-static" -tags netgo,osusergo -o ../local/ ./cmd/rupixctl ./cmd/rupixwallet ./cmd/rupixminer
+go build -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags '-static -Wl,-s'" -tags netgo,osusergo -o ../local/ .
+go build -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags '-static -Wl,-s'" -tags netgo,osusergo -o ../local/ ./cmd/rupixctl ./cmd/rupixwallet ./cmd/rupixminer
 cd ..
 ok=1
 for f in rupixd rupixctl rupixwallet rupixminer; do

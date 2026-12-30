@@ -15,6 +15,9 @@ jobs:
         # v0.7.2 (29-dic-2026): 4/4 DIFIERE con el MISMO runner, porque el seed se actualizo solo
         # (libc6/gcc/binutils). Desde v0.7.3 Linux se compila con zig 0.13.0 (tools/zig-hermetico.sh,
         # sha256 fijo) hacia musl estatico: el compilador de C ya no es el del sistema de nadie.
+        # v0.7.3 (29-dic): 4/4 DIFIERE otra vez: zig graba en el binario las rutas de su propia libc
+        # (musl) como informacion de depuracion, distintas en cada maquina. Desde v0.7.4 el enlazador
+        # quita todo eso (-Wl,-s): probado con zig en dos rutas y dos caches distintas, mismo hash.
         os: [ubuntu-24.04, windows-2022, macos-14]
     name: Building, ${{ matrix.os }}
     steps:
@@ -32,8 +35,8 @@ jobs:
         run: |
           ZIG=$(sh tools/zig-hermetico.sh)
           export CC="$ZIG cc -target x86_64-linux-musl" CGO_ENABLED=1 GOOS=linux GOARCH=amd64
-          go build -v -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags=-static" -tags netgo,osusergo -o ./bin/ .
-          go build -v -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags=-static" -tags netgo,osusergo -o ./bin/ ./cmd/rupixctl ./cmd/rupixwallet ./cmd/rupixminer
+          go build -v -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags '-static -Wl,-s'" -tags netgo,osusergo -o ./bin/ .
+          go build -v -trimpath -buildvcs=false -ldflags="-s -w -buildid= -extldflags '-static -Wl,-s'" -tags netgo,osusergo -o ./bin/ ./cmd/rupixctl ./cmd/rupixwallet ./cmd/rupixminer
           archive="rupix-${{ github.event.release.tag_name }}-linux.zip"
           zip -r -j "${archive}" ./bin/*
           sha256sum "${archive}" > "${archive}.sha256"

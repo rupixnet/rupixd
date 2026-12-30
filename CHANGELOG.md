@@ -6,9 +6,16 @@ Formato: [versión] - fecha - descripción técnica
 
 ---
 
-## [v0.7.3] — 29-dic-2026 (UTC) — Compilación hermética (zig), y el checkpoint #5 por fin instalable
+## [v0.7.4] — 30-dic-2026 (UTC) — Binarios sin rutas de nadie: el checkpoint #5 por fin instalable
 
-**Sin cambio de consenso.** Actualiza: cierra el hueco de checkpoints abierto desde el 29-nov y es la primera versión cuyo binario de Linux no depende del sistema de nadie.
+**Sin cambio de consenso.** Actualiza: cierra el hueco de checkpoints abierto desde el 29-nov. Es la primera versión cuyo binario de Linux ni depende del sistema de nadie ni lleva dentro la ruta de nadie.
+
+- **Lo que faltaba tras el zig**: la v0.7.3 volvió a dar 4/4 DIFIERE. Diagnóstico con `cmp` y `strings`: el código era idéntico; lo distinto eran 1.6 MB de **información de depuración** en la que zig graba las rutas de los fuentes de su propia libc (`.cache/rupix-zig/…/musl/src/env/getenv.c`…), que cambian según dónde esté instalado zig (`/home/runner` en el CI, `/root` en el seed). `-s -w` de Go solo quita lo de Go. Desde esta versión el enlazador quita también lo de C (`-extldflags '-static -Wl,-s'`), en el CI y en `tools/verificar-binarios.sh`. Prueba antes de publicar (seed, 29-dic): dos compilaciones con zig en **dos rutas y dos cachés distintas**, mismo hash en `rupixd` y `rupixctl`; binario `statically linked, stripped`; 0 rutas de musl dentro.
+- Trae todo lo de v0.7.2 y v0.7.3 (checkpoint #5, aviso de caducidad en arranque, zig hermético, paso 1 post-cuántico, guardia del nombre de ejemplo).
+
+## [v0.7.3] — 29-dic-2026 (UTC) — «NO USAR»: Compilación hermética (zig)
+
+**Sin cambio de consenso.** Etiqueta marcada «no usar»: sus binarios dieron **4/4 DIFIERE** (causa y arreglo en v0.7.4: rutas de la libc de zig grabadas como depuración). El CI con zig funcionó (6 archivos); la cadena se detuvo antes de tocar el seed. Lo que esta entrada describe salió instalable en v0.7.4.
 
 - **Compilación hermética para Linux**: el compilador de C deja de ser el gcc/glibc del sistema y pasa a ser **zig 0.13.0** (`tools/zig-hermetico.sh`, tarball verificado por sha256 fijo) apuntando a musl estático. El mismo código da los mismos bytes en GitHub, en el seed y en cualquier máquina, hoy y dentro de un año. `tools/verificar-binarios.sh` usa el mismo zig; ya no exige gcc 13.x. Probado en el seed el 29-dic: dos compilaciones seguidas, hashes idénticos, binario estático que arranca y habla con el nodo.
 - Trae todo lo de v0.7.2 (checkpoint #5, aviso de caducidad en arranque, paso 1 post-cuántico, guardia del nombre de ejemplo).
